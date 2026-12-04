@@ -45,7 +45,7 @@ Critères d'acceptation :
 
 ## Rôles dans l'équipe
 
-Équipe de 4 : répartition proposée, à confirmer par l'équipe. Dans une équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
+Équipe de 4 : répartition validée par l'équipe. Dans une équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
 
 | Rôle | Ce qu'il tient | Identifiant GitHub |
 |---|---|---|
@@ -77,6 +77,6 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
-- 04/12/2026 : (proposition, à confirmer) rôles répartis comme dans le tableau ci-dessus. Proposé par LaVaDrouille-step, pour que chaque sujet ait un responsable ; tout le monde code et relit.
-- 04/12/2026 : (proposition, à confirmer) stories retenues pour commencer : 4 (disponibilité), puis 1 (postes et quarts), puis 2 (OF). Proposé par LaVaDrouille-step : la 4 est la première story conseillée, les 1 et 2 préparent les données des calculs.
-- 04/12/2026 : (proposition, à confirmer) stories 3, 5 et 6 barrées car reportées après les premières séances, et non abandonnées : le clou niveau 1 reste obligatoire. Proposé par LaVaDrouille-step.
+- 04/12/2026 : rôles répartis comme dans le tableau ci-dessus. Proposé par LaVaDrouille-step et validé par l'équipe, pour que chaque sujet ait un responsable ; tout le monde code et relit.
+- 04/12/2026 : stories retenues pour commencer : 4 (disponibilité), puis 1 (postes et quarts), puis 2 (OF). Proposé par LaVaDrouille-step et validé par l'équipe : la 4 est la première story conseillée, les 1 et 2 préparent les données des calculs.
+- 04/12/2026 : stories 3, 5 et 6 barrées car reportées après les premières séances, et non abandonnées : le clou niveau 1 reste obligatoire. Proposé par LaVaDrouille-step et validé par l'équipe.
