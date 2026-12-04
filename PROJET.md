@@ -1,4 +1,4 @@
-# Projet de l'équipe n° X : le TRS de la ligne 4 (thème B)
+# Projet de l'équipe n° 8 : le TRS de la ligne 4 (thème B)
 
 ## Vision
 
@@ -26,10 +26,10 @@ Ces stories ne se choisissent pas : elles font partie du socle commun. L'équipe
 
 1. En tant que responsable, je veux décrire les postes et créer les quarts, afin de préparer la campagne de mesure.
 2. En tant que responsable, je veux saisir un ordre de fabrication (OF) avec son temps de cycle idéal, afin que la performance se calcule sur une base connue.
-3. En tant qu'opérateur, je veux déclarer les pièces produites et rebutées d'un quart et ses arrêts, uniquement sur les quarts de mon poste, afin que le temps perdu soit compté de la même façon par tous.
+3. ~~En tant qu'opérateur, je veux déclarer les pièces produites et rebutées d'un quart et ses arrêts, uniquement sur les quarts de mon poste, afin que le temps perdu soit compté de la même façon par tous.~~
 4. En tant que responsable, je veux consulter la disponibilité d'un poste pour un quart, afin de savoir où le temps se perd (règles 2 et 3).
-5. En tant que responsable, je veux consulter la performance et la qualité d'un quart, afin de comparer les postes avec les mêmes règles (règles 4 et 5). La performance est plafonnée à 100 % et le drapeau `performance_plafonnee` indique que le plafond a joué.
-6. En tant que responsable, je veux consulter le TRS d'un poste pour un quart avec sa décomposition, afin d'obtenir un chiffre ou un « non calculable » sans erreur (règle 6 et cas dégénérés). Le temps d'ouverture est la durée réelle du quart calculée à partir des horodatages UTC, sans constante de 480 (règle 1) ; la nuit du changement d'heure, du 24 au 25 octobre 2026, dure 540 minutes (cas 8).
+5. ~~En tant que responsable, je veux consulter la performance et la qualité d'un quart, afin de comparer les postes avec les mêmes règles (règles 4 et 5). La performance est plafonnée à 100 % et le drapeau `performance_plafonnee` indique que le plafond a joué.~~
+6. ~~En tant que responsable, je veux consulter le TRS d'un poste pour un quart avec sa décomposition, afin d'obtenir un chiffre ou un « non calculable » sans erreur (règle 6 et cas dégénérés). Le temps d'ouverture est la durée réelle du quart calculée à partir des horodatages UTC, sans constante de 480 (règle 1) ; la nuit du changement d'heure, du 24 au 25 octobre 2026, dure 540 minutes (cas 8).~~
 
 Autre idée de l'énoncé, non reprise ci-dessus : voir les causes d'arrêt classées par minutes perdues.
 
@@ -45,15 +45,15 @@ Critères d'acceptation :
 
 ## Rôles dans l'équipe
 
-À compléter. Dans une équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
+Équipe de 4 : répartition validée par l'équipe. Dans une équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
 
 | Rôle | Ce qu'il tient | Identifiant GitHub |
 |---|---|---|
-| Gardien produit et conformité | ce fichier, le glossaire d'équipe, les cas d'acceptation, la fiche de conformité | à compléter |
-| Gardien des données | modèle, migrations, seed, import CSV, fuseaux et UTC | à compléter |
-| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), test d'architecture sur les unités, GitHub Actions | à compléter |
-| Gardien conformité (équipe de 4 ou 5) | fiche, anonymisation des opérateurs, contact avec le RSSI | à compléter |
-| Gardien de la démonstration (équipe de 5) | README testé à froid, jeu de données du quart de nuit, scénario de démonstration | à compléter |
+| Gardien produit et conformité | ce fichier, le glossaire d'équipe, les cas d'acceptation, la fiche de conformité | briandnoe-png |
+| Gardien des données | modèle, migrations, seed, import CSV, fuseaux et UTC | Dilarty |
+| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), test d'architecture sur les unités, GitHub Actions | LaVaDrouille-step |
+| Gardien conformité (équipe de 4 ou 5) | fiche, anonymisation des opérateurs, contact avec le RSSI | Antoinecarpentier622 |
+| Gardien de la démonstration (équipe de 5) | README testé à froid, jeu de données du quart de nuit, scénario de démonstration | sans objet (équipe de 4) |
 
 ## Mesures de conformité obligatoires
 
@@ -77,4 +77,6 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
-- JJ/MM/AAAA : à compléter.
+- 04/12/2026 : rôles répartis comme dans le tableau ci-dessus. Proposé par LaVaDrouille-step et validé par l'équipe, pour que chaque sujet ait un responsable ; tout le monde code et relit.
+- 04/12/2026 : stories retenues pour commencer : 4 (disponibilité), puis 1 (postes et quarts), puis 2 (OF). Proposé par LaVaDrouille-step et validé par l'équipe : la 4 est la première story conseillée, les 1 et 2 préparent les données des calculs.
+- 04/12/2026 : stories 3, 5 et 6 barrées car reportées après les premières séances, et non abandonnées : le clou niveau 1 reste obligatoire. Proposé par LaVaDrouille-step et validé par l'équipe.
