@@ -14,4 +14,5 @@ Ce fichier garde la mémoire du projet : où l'on en est, ce que l'on a décidé
 Une entrée par décision ou par apprentissage : date, ce qui a été décidé ou appris, pourquoi.
 
 - 04/12/2026 : poste de LaVaDrouille-step prêt (Flutter 3.50.1). 108 tests au vert, analyse sans erreur, appli d'exemple lancée. Prochaine étape : répartir les rôles, choisir les stories, commencer la disponibilité.
+- 04/12/2026 : dépôt cloné et authentification GitHub CLI configurée sur le poste de briandnoe-png. Prochaine étape : installer/vérifier Flutter 3.50.1 et exécuter les tests, puis contribuer à la répartition des rôles et au choix des stories.
 
