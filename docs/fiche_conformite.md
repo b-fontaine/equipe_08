@@ -1,15 +1,15 @@
-# Fiche de conformité : Le TRS de la ligne 4 (brouillon)
+# Fiche de conformité : Le TRS des presses de fonderie (ex-ligne 4, brouillon)
 Équipe n° 8 (identifiants GitHub : @Antoinecarpentier622, @briandnoe-png, @Dilarty, @LaVaDrouille-step) · Thème : B · Version : 0.1 (brouillon) · Date : 16/12/2026
 (Dépôt public : aucun nom civil, aucune adresse de courriel dans cette fiche.)
 
 1. Finalité (une phrase) :
-   Calculer de manière uniforme le Taux de Rendement Synthétique (TRS) et sa décomposition (disponibilité, performance, qualité) par poste et par quart pour une campagne de mesure, uniquement à partir de données fictives et sans jamais évaluer une personne.
+   Calculer de manière uniforme le Taux de Rendement Synthétique (TRS) et sa décomposition (disponibilité, performance, qualité) par poste/presse et par quart pour une campagne de mesure, uniquement à partir de données fictives et sans jamais évaluer une personne.
 
 2. Données traitées (liste ; réelles ou fictives ; sensibles oui/non) :
    Toutes les données sont **fictives** et **non sensibles** (aucune donnée réelle d'entreprise, aucune donnée personnelle) :
-   - Données de production fictives : postes/presses, pièces, outils, ordres de fabrication (OF, temps de cycle idéal, quantité prévue), quarts (horodatages en UTC, équipe), déclarations de production (pièces produites, rebuts et motifs), arrêts (début/fin en UTC, motif, caractère planifié), jeu de démonstration à graine fixe et fichiers CSV d'essai.
+   - Données de production fictives (modèle fonderie proposé par `@Dilarty` dans `docs/schema_donnees.md` sur la branche `docs/schema-donnees`) : 3 presses de 3000 t (`postes`), 5 pièces A–E (`pieces`), `outils`, ordres de fabrication (`ofs`), `quarts` (horodatages en UTC, 3 équipes de 8 h), `declarations` de production, `rebuts` et `motifs_rebut`, `arrets` (début/fin en UTC) et `motifs_arret`, jeu de démonstration à graine fixe et fichiers CSV d'essai.
    - Compte simulé en mémoire uniquement : un rôle fictif (`responsable` ou `operateur`, en remplacement de `meneur`/`joueur` du squelette) et un pseudonyme fictif (ex. `pseudo-demo-1`).
-   - Vérification du schéma proposé par `@Dilarty` (`docs/schema_donnees.md` sur la branche `docs/schema-donnees`) : aucune table ne contient de nom, de prénom ni d'identifiant d'opérateur, et aucun champ de commentaire libre n'est prévu.
+   - Vérification du schéma proposé par `@Dilarty` (`docs/schema_donnees.md`) : aucune des 10 tables ne contient de nom, de prénom ni d'identifiant d'opérateur, et aucun champ de commentaire libre n'est prévu.
 
 3. Personnes concernées (qui ? combien ?) :
    Aucune personne physique réelle dans les données métier (0 personne réelle). L'application simule uniquement des rôles génériques (`responsable`, `operateur`) dans un cadre pédagogique. Les membres de l'équipe n'apparaissent sur le dépôt public que par leur identifiant GitHub.
@@ -22,7 +22,7 @@
    Durée limitée à la campagne de mesure pédagogique (un trimestre / durée du projet). En fin de campagne : export CSV des résultats fictifs, archivage du dépôt GitHub et arrêt de l'application publiée. Les données stockées localement dans le navigateur peuvent être supprimées à tout moment par l'utilisateur (*Effacer les données du site*).
 
 6. Hébergement et sous-traitants (ex. : build web publié sur GitHub Pages, public, données fictives uniquement ; stockage local drift/SQLite non chiffré dans l'application ; dont le fournisseur de modèle d'IA ; pays) :
-   - **Code source et hébergement web** : GitHub et GitHub Pages (GitHub, Inc., États-Unis) ; dépôt et build web **publics**, données fictives uniquement. L'option `--no-web-resources-cdn` lors de la publication embarque le moteur de rendu (CanvasKit) afin d'éviter les requêtes tierces vers `www.gstatic.com`.
+   - **Code source et hébergement web** : GitHub et GitHub Pages (GitHub, Inc., États-Unis) ; dépôt et build web **publics**, données fictives uniquement. La CI complète activée par la PR #8 (`.github/workflows/ci.yml`) embarque le moteur de rendu (CanvasKit) via `--no-web-resources-cdn` afin d'éviter les requêtes tierces vers `www.gstatic.com` et publie depuis `main` (une fois *Settings → Pages → Source: GitHub Actions* activé).
    - **Stockage côté client** : base locale SQLite/IndexedDB dans le navigateur via `drift` et `sqlite3.wasm`, **non chiffrée**.
    - **Développement assisté par IA** : fournisseurs de modèles d'IA utilisés sur les postes de développement (sans impact sur l'application exécutée par l'utilisateur).
 
@@ -44,7 +44,7 @@
     - **Minimisation et anonymisation** : aucun nom ni identifiant d'opérateur dans les tables métier (vérifié sur `docs/schema_donnees.md`), absence de champ commentaire libre dans le schéma actuel, agrégation uniquement par poste et par quart.
     - **Contrôle d'accès par rôle (S2)** : vérification des permissions dans la couche `domain` via la garde `RequireRole` (`responsable` vs `operateur`), accompagnée de tests unitaires de refus.
     - **Import CSV via `file_picker` (S5)** : contrôle prévu de la taille maximale du fichier, validation stricte du format et des colonnes, rejet motivé des lignes invalides et refus de toute donnée réelle/nominative.
-    - **Hygiène du dépôt et CI** : garde-fous agents (`.claude/settings.json`, `.agents/hooks.json`), relecture obligatoire par PR, et contrôle des secrets/dépendances dans le workflow CI de séance 4.
+    - **Hygiène du dépôt et CI** : garde-fous agents (`.claude/settings.json`, `.agents/hooks.json`), relecture obligatoire par PR avec `.github/CODEOWNERS` sur `/test/acceptance/` (`@briandnoe-png` et `@LaVaDrouille-step`), et contrôles automatiques actifs dans `.github/workflows/ci.yml` (`osv-scanner` pour les dépendances vulnérables et `gitleaks` pour la détection de secrets, activés via la PR #8).
 
 12. Risques résiduels et limites d'usage (« n'utilisez pas cet outil pour... ») :
     - **N'utilisez pas cet outil** avec de vraies données d'usine, de clients ou de salariés : le code, l'historique Git et le site web publié sont publics, et la base navigateur est non chiffrée.
