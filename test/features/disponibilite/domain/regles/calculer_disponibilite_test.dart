@@ -110,6 +110,28 @@ void main() {
       expect(resultat.tempsRequis, const Duration(minutes: 540));
     },
   );
+
+  test('chaque arrêt qui touche le quart est listé avec sa durée retenue', () {
+    final pause = _arret(depuis: 60, minutes: 30, planifie: true);
+    final panne = _arret(
+      depuis: 450,
+      minutes: 60,
+      planifie: false,
+      motif: 'Panne',
+    );
+    final horsQuart = _arret(depuis: 500, minutes: 30, planifie: false);
+
+    final resultat = calculerDisponibilite(
+      debutQuart: _debut,
+      finQuart: _finApres(480),
+      arrets: [pause, panne, horsQuart],
+    );
+
+    expect(resultat.arretsRetenus, [
+      (arret: pause, duree: const Duration(minutes: 30)),
+      (arret: panne, duree: const Duration(minutes: 30)),
+    ]);
+  });
 }
 
 /// Un arrêt qui commence [depuis] minutes après [_debut] et dure [minutes].
@@ -117,9 +139,11 @@ Arret _arret({
   required int depuis,
   required int minutes,
   required bool planifie,
+  String motif = 'Arrêt',
 }) {
   final debut = _debut.add(Duration(minutes: depuis));
   return Arret(
+    motif: motif,
     debut: debut,
     fin: debut.add(Duration(minutes: minutes)),
     planifie: planifie,
