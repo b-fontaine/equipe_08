@@ -17,7 +17,7 @@ Ces stories ne se choisissent pas : elles font partie du socle commun. L'équipe
 - S1. En tant que responsable, je veux créer, consulter, modifier et supprimer les postes, les quarts, les OF, les déclarations et les arrêts (CRUD, écrans Flutter dans Chrome), afin de préparer et de tenir la campagne de mesure. Si l'équipe est en retard, le CRUD se limite à la création et à la lecture.
 - S2. En tant que responsable ou opérateur, je veux que mes droits dépendent de mon rôle : le `responsable` lit, importe, exporte et corrige ; l'`operateur` déclare uniquement sur les quarts de son poste. La garde `RequireRole` (couche domain) est testée par un test de refus.
 - S3. En tant que responsable, je veux que le TRS d'un poste pour un quart applique les six règles du clou niveau 1 (voir les stories de règle ci-dessous), afin que la formule soit la même pour tous. Les cas d'acceptation sont écrits avant le code de l'agent.
-- S4. En tant qu'équipe, nous voulons un jeu de démonstration (6 postes, 90 quarts par poste, environ 3 000 déclarations et arrêts, dont le quart de nuit du 24 au 25 octobre 2026) généré avec une graine fixe, afin de montrer l'outil sans aucune donnée réelle.
+- S4. En tant qu'équipe, nous voulons un jeu de démonstration (3 postes, un par presse, 90 quarts par poste, environ 3 000 déclarations et arrêts, dont le quart de nuit du 24 au 25 octobre 2026) généré avec une graine fixe, afin de montrer l'outil sans aucune donnée réelle.
 - S5. En tant que responsable, je veux importer les déclarations de production depuis un fichier CSV (un seul fichier, pendant le sprint) et lire le rapport des lignes rejetées avec leur motif, afin de ne pas tout ressaisir.
 
 ### À choisir pour commencer
@@ -81,3 +81,4 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 - 04/12/2026 : stories retenues pour commencer : 4 (disponibilité), puis 1 (postes et quarts), puis 2 (OF). Proposé par LaVaDrouille-step et validé par l'équipe : la 4 est la première story conseillée, les 1 et 2 préparent les données des calculs.
 - 04/12/2026 : stories 3, 5 et 6 barrées car reportées après les premières séances, et non abandonnées : le clou niveau 1 reste obligatoire. Proposé par LaVaDrouille-step et validé par l'équipe.
 - 16/12/2026 : le sujet passe des sous-ensembles électroniques (ligne 4) à une fonderie à trois presses, après échange avec l’enseignant. Proposé par Dilarty.
+- 16/12/2026 : le jeu de démonstration passe de 6 postes à 3 (un par presse) ; les pièces de démarrage comptent comme rebuts ; le changement d’outil compte comme une perte. Proposé par Dilarty, à relire par l’équipe.
