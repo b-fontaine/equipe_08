@@ -14,21 +14,25 @@ Disponibilite calculerDisponibilite({
   required List<Arret> arrets,
 }) {
   final ouverture = finQuart.difference(debutQuart);
-  Duration cumul(Iterable<Arret> arrets) => arrets.fold(
-    Duration.zero,
-    (total, arret) => total + _dureeDansLeQuart(arret, debutQuart, finQuart),
-  );
-  final planifies = cumul(arrets.where((a) => a.planifie));
-  final nonPlanifies = cumul(arrets.where((a) => !a.planifie));
+  final retenus = <ArretRetenu>[
+    for (final arret in arrets)
+      if (_dureeDansLeQuart(arret, debutQuart, finQuart) case final duree
+          when duree > Duration.zero)
+        (arret: arret, duree: duree),
+  ];
+  Duration cumul({required bool planifie}) => retenus
+      .where((r) => r.arret.planifie == planifie)
+      .fold(Duration.zero, (total, r) => total + r.duree);
 
-  final tempsRequis = ouverture - planifies;
-  final tempsDeMarche = tempsRequis - nonPlanifies;
+  final tempsRequis = ouverture - cumul(planifie: true);
+  final tempsDeMarche = tempsRequis - cumul(planifie: false);
   return Disponibilite(
     tempsRequis: tempsRequis,
     tempsDeMarche: tempsDeMarche,
     taux: tempsRequis > Duration.zero
         ? tempsDeMarche.inMicroseconds / tempsRequis.inMicroseconds
         : null,
+    arretsRetenus: retenus,
   );
 }
 

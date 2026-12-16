@@ -2,7 +2,15 @@
 import 'package:equatable/equatable.dart';
 
 class Arret extends Equatable {
-  const Arret({required this.debut, required this.fin, required this.planifie});
+  const Arret({
+    required this.motif,
+    required this.debut,
+    required this.fin,
+    required this.planifie,
+  });
+
+  /// Libellé du motif d'arrêt (ex. : « Panne », « Pause ») ; jamais un nom de personne.
+  final String motif;
 
   /// Début de l'arrêt, en UTC.
   final DateTime debut;
@@ -15,5 +23,5 @@ class Arret extends Equatable {
   final bool planifie;
 
   @override
-  List<Object?> get props => [debut, fin, planifie];
+  List<Object?> get props => [motif, debut, fin, planifie];
 }
