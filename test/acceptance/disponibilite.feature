@@ -12,8 +12,8 @@ Fonctionnalité: Calculer la disponibilité d'une presse pour un quart
     Et je vois le texte {'Disponibilité : 86,7 %'}
 
   Scénario: arrêt à cheval sur la fin du quart tronqué aux bornes du quart
-    Soit un quart sur {'presse 1'} le mardi 6 octobre 2026 de {'06:00'} à {'14:00'} heure de Paris
-    Et une panne de {'13:30'} à {'14:30'} heure de Paris
+    Soit un quart sur {'presse 1'} le mardi 6 octobre 2026 de {'05:00'} à {'13:00'} heure de Paris
+    Et une panne de {'12:30'} à {'13:30'} heure de Paris
     Quand je consulte la disponibilité de {'presse 1'} pour ce quart
     Alors la durée retenue pour la panne est de {30} minutes
     Et je vois le texte {'Disponibilité : 93,8 %'}
