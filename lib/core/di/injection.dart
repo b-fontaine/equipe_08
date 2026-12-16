@@ -1,6 +1,10 @@
 // Annuaire get_it : seul endroit où l'on enregistre les pièces de l'application.
 import 'package:get_it/get_it.dart';
 
+import '../../features/disponibilite/data/quarts_repository_memoire.dart';
+import '../../features/disponibilite/domain/repositories/quarts_repository.dart';
+import '../../features/disponibilite/domain/usecases/consulter_disponibilite.dart';
+import '../../features/disponibilite/presentation/disponibilite_cubit.dart';
 import '../../features/jets/data/jets_repository_drift.dart';
 import '../../features/jets/data/source_de_hasard_aleatoire.dart';
 import '../../features/jets/domain/repositories/jets_repository.dart';
@@ -48,5 +52,14 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
       lireHistorique: sl(),
       viderHistorique: sl(),
     ),
+  );
+
+  // Feature disponibilite : data (provisoirement en mémoire), puis domain, puis presentation.
+  sl.registerLazySingleton<QuartsRepository>(QuartsRepositoryMemoire.new);
+  sl.registerFactory<ConsulterDisponibilite>(
+    () => ConsulterDisponibilite(sl()),
+  );
+  sl.registerFactory<DisponibiliteCubit>(
+    () => DisponibiliteCubit(consulterDisponibilite: sl()),
   );
 }
