@@ -40,7 +40,7 @@ Story 4 de la liste « À choisir pour commencer », limitée à la disponibilit
 Critères d'acceptation :
 
 - Un quart de 480 minutes avec une pause de 30 minutes, une panne de 45 minutes et un changement de série de 15 minutes : temps requis 450 minutes, temps de marche 390 minutes, disponibilité affichée 86,7 %.
-- Un quart du mardi 6 octobre 2026, de 06:00 à 14:00 heure de Paris, avec une panne de 13:30 à 14:30 : l'arrêt est tronqué à 30 minutes, disponibilité affichée 93,8 %.
+- Un quart du mardi 6 octobre 2026, de 05:00 à 13:00 heure de Paris, avec une panne de 12:30 à 13:30 : l'arrêt est tronqué à 30 minutes, disponibilité affichée 93,8 %.
 - Un quart de 480 minutes sans aucun arrêt : disponibilité affichée 100,0 %.
 
 ## Rôles dans l'équipe
