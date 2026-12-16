@@ -41,7 +41,7 @@ Chaque table a un `id`. Les colonnes `*_id` renvoient à une autre table. Toutes
 |---|---|---|
 | `postes` | `nom`, `tonnage` | nom unique |
 | `pieces` | `code` | code unique (A à E) |
-| `outils` | `piece_id`, `numero_carcasse`, `numero_jeu_empreinte`, `nombre_empreintes` | les quatre ensemble sont uniques ; `nombre_empreintes` ≥ 1 |
+| `outils` | `piece_id`, `numero_carcasse`, `numero_jeu_empreinte`, `nombre_empreintes`, `quantite_a_produire` | les quatre ensemble sont uniques ; `nombre_empreintes` ≥ 1 ; `quantite_a_produire` > 0 |
 | `ofs` | `numero`, `outil_id`, `temps_cycle_ideal_s`, `quantite_prevue` | temps de cycle > 0, pour une injection |
 | `quarts` | `poste_id`, `equipe`, `debut`, `fin` | `fin` après `debut` ; un seul quart par presse à un instant donné |
 | `declarations` | `quart_id`, `of_id`, `pieces_produites` | rebuts compris ; ≥ 0 |
@@ -49,6 +49,14 @@ Chaque table a un `id`. Les colonnes `*_id` renvoient à une autre table. Toutes
 | `rebuts` | `declaration_id`, `motif_id`, `quantite` | total des rebuts ≤ pièces produites |
 | `motifs_arret` | `libelle`, `categorie`, `planifie` | |
 | `arrets` | `quart_id`, `motif_id`, `debut`, `fin` | `fin` après `debut` ; pas de chevauchement |
+
+Un OF peut être réparti sur plusieurs presses : il n’a pas de `poste_id`, la presse se déduit du quart de chaque déclaration.
+
+Une presse correspond à un « poste » au sens de `PROJET.md`.
+
+Chaque outil porte le nombre de pièces à faire (`quantite_a_produire`) pour sa référence. Un nouvel OF reprend ce nombre dans `quantite_prevue`, modifiable pour cet OF.
+
+Les pièces de démarrage sont des rebuts : elles font baisser la qualité.
 
 ## Motifs de rebut (liste de départ)
 
@@ -62,34 +70,25 @@ Chaque table a un `id`. Les colonnes `*_id` renvoient à une autre table. Toutes
 | Motif | Catégorie | Planifié (réduit le temps requis) |
 |---|---|---|
 | Pause | pause | oui |
-| Changement d'outil | changement de série | non |
+| Changement d’outil | changement de série | non |
 | Panne presse | panne | non |
 | Panne périphérique (robot, poteyage, four) | panne | non |
 | Intervention sur l'outil (broche cassée, nettoyage) | panne | non |
-| Préchauffage de l'outil | changement de série | à décider |
+| Préchauffage de l’outil | préchauffage | oui |
 | Manque de métal | attente | non |
 | Attente contrôle qualité | attente | non |
-| Maintenance préventive | maintenance | à décider |
+| Maintenance préventive | maintenance | oui |
 
-## Équipes (horaires à confirmer, heure de Paris)
+## Équipes (heure de Paris)
 
 | Équipe | Horaire |
 |---|---|
-| Matin | 06:00 à 14:00 |
-| Après-midi | 14:00 à 22:00 |
-| Nuit | 22:00 à 06:00 |
+| Matin | 05:00 à 13:00 |
+| Après-midi | 13:00 à 21:00 |
+| Nuit | 21:00 à 05:00 |
 
 La nuit du 24 au 25 octobre 2026 dure 9 h (changement d'heure) : la durée se calcule à partir de `debut` et `fin`, jamais avec une constante de 480 minutes.
 
 ## Confidentialité
 
 Aucun nom ni identifiant d'opérateur, dans aucune table. Pas de commentaire libre pour l'instant.
-
-## Questions pour l'équipe
-
-1. Les stories du socle (dont le jeu de démonstration à 6 postes) sont-elles à adapter aux 3 presses ?
-2. Une presse = un « poste » ? Le jeu de démonstration prévu parle de 6 postes.
-3. Quels sont les vrais horaires des équipes ?
-4. Le préchauffage et la maintenance préventive sont-ils planifiés ?
-5. Un OF peut-il changer d'outil ou de presse en cours de route ?
-6. Les pièces de démarrage comptent-elles dans le taux de qualité ?
