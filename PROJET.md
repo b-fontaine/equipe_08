@@ -1,8 +1,8 @@
-# Projet de l'équipe n° 8 : le TRS de la ligne 4 (thème B)
+# Projet de l’équipe n° 8 : le TRS des presses de fonderie (thème B)
 
 ## Vision
 
-- Pour qui : la responsable amélioration continue d'un fabricant fictif de sous-ensembles électroniques (personnage fictif), pour la ligne 4.
+- Pour qui : la responsable amélioration continue d’une fonderie fictive (personnage fictif), équipée de trois presses de 3000 t (presses 1, 2 et 3) qui produisent les pièces A, B, C, D et E en trois équipes de 8 h. Le modèle de données est décrit dans `docs/schema_donnees.md`.
 - Quel problème : le TRS est recalculé à la main dans un tableur et change d'un jour à l'autre selon celui qui compte.
 - Quel outil : un calcul du TRS par poste et par quart, avec la même formule pour tous, sa décomposition (disponibilité, performance, qualité) et la répartition des pertes.
 - Pour combien de temps : une campagne de mesure (par exemple un trimestre), puis export CSV, archivage du dépôt et arrêt du service.
@@ -80,3 +80,4 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 - 04/12/2026 : rôles répartis comme dans le tableau ci-dessus. Proposé par LaVaDrouille-step et validé par l'équipe, pour que chaque sujet ait un responsable ; tout le monde code et relit.
 - 04/12/2026 : stories retenues pour commencer : 4 (disponibilité), puis 1 (postes et quarts), puis 2 (OF). Proposé par LaVaDrouille-step et validé par l'équipe : la 4 est la première story conseillée, les 1 et 2 préparent les données des calculs.
 - 04/12/2026 : stories 3, 5 et 6 barrées car reportées après les premières séances, et non abandonnées : le clou niveau 1 reste obligatoire. Proposé par LaVaDrouille-step et validé par l'équipe.
+- 16/12/2026 : le sujet passe des sous-ensembles électroniques (ligne 4) à une fonderie à trois presses, après échange avec l’enseignant. Proposé par Dilarty.
